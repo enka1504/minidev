@@ -7,11 +7,6 @@ esac
 dev() {
   local tmp ret finalizer
 
-  tmp="$(mktemp -u)"
-  exec 9>"${tmp}"
-  exec 8<"${tmp}"
-  rm -f "${tmp}"
-
   "${__minidev_source_dir}/bin/dev" "$@"
   ret=$?
 
